@@ -637,6 +637,339 @@ body {
 .w-8 { background-color: var(--color-ferra); }
 .w-9 { background-color: var(--color-indian-khaki); }
 
+/* Work Log Section Alignment */
+.work-log-section .creations-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  gap: 32px;
+}
+
+.work-log-section .creations-title {
+  position: static;
+  text-align: center;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.work-log-section .creations-subtitle {
+  text-align: center;
+}
+
+.work-log-section .creations-desc {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  width: 100%;
+  max-width: fit-content;
+  margin: 24px auto 0 auto;
+}
+
+.work-log-section .creations-desc span {
+  display: block;
+  white-space: nowrap;
+  word-break: keep-all;
+}
+
+@media (max-width: 992px) {
+  .work-log-section .creations-desc {
+    align-items: center;
+    text-align: center;
+  }
+  .work-log-section .creations-desc span {
+    white-space: normal;
+  }
+}
+
+/* Work Log Tab Filter Styles */
+.season-filters {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 24px 0;
+  width: 100%;
+}
+
+.filter-btn {
+  font-family: var(--font-bricolage);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: 30px;
+  border: 1px solid #E4E4E7;
+  background-color: #FFFFFF;
+  color: #71717A;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.filter-btn:hover {
+  border-color: #18181B;
+  color: #18181B;
+  transform: translateY(-1px);
+}
+
+.filter-btn.active {
+  background-color: #18181B;
+  color: #FFFFFF;
+  border-color: #18181B;
+  box-shadow: 0 4px 12px rgba(24, 24, 27, 0.15);
+}
+
+.work-log-carousel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.work-log-card {
+  width: 100%;
+  background-color: #F8F9FA;
+  border-radius: 20px;
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04);
+}
+
+.work-log-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.work-log-col-header {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.season-badge {
+  font-family: var(--font-bricolage);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.fw-badge {
+  background-color: #27272A;
+  color: #FAFAFA;
+}
+
+.ss-badge {
+  background-color: #E2E8F0;
+  color: #1E293B;
+}
+
+.col-label {
+  font-family: var(--font-bricolage);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #71717A;
+}
+
+.work-log-img-box {
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 480px;
+  max-height: 540px;
+  border: 1px solid #E4E4E7;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+  overflow: hidden;
+}
+
+.work-log-img {
+  max-height: 460px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.multi-spec-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+  align-items: stretch;
+}
+
+.multi-spec-img {
+  height: 440px;
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.work-log-info-box {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.info-box-title {
+  font-family: var(--font-pretendard);
+  font-size: 16px;
+  font-weight: 700;
+  color: #18181B;
+  margin: 0;
+}
+
+.info-box-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: var(--font-pretendard);
+  font-size: 14px;
+  color: #52525B;
+  line-height: 1.6;
+}
+
+.info-box-list li {
+  margin-bottom: 4px;
+}
+
+.info-box-quote {
+  font-family: var(--font-pretendard);
+  font-size: 14px;
+  font-style: italic;
+  color: #52525B;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Hand Drawing 3-Column Layout */
+.work-log-card.hand-drawing-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.hand-drawing-cols {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr 0.9fr;
+  gap: 24px;
+  width: 100%;
+}
+
+.hand-drawing-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  padding-top: 24px;
+}
+
+.hand-drawing-layout .work-log-img-box {
+  min-height: 380px;
+  max-height: 440px;
+  padding: 16px;
+}
+
+.hand-drawing-layout .work-log-img {
+  max-height: 360px;
+}
+
+.hand-drawing-layout .multi-spec-img {
+  height: 380px;
+  object-fit: contain;
+}
+
+/* Controls */
+.work-log-controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.carousel-indicator {
+  font-family: var(--font-bricolage);
+  font-size: 14px;
+  font-weight: 600;
+  color: #71717A;
+  letter-spacing: 1px;
+}
+
+.carousel-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.carousel-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid #E4E4E7;
+  background-color: #FFFFFF;
+  color: #18181B;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.carousel-btn:hover {
+  background-color: #18181B;
+  color: #FFFFFF;
+  border-color: #18181B;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 992px) {
+  .work-log-card {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 24px;
+  }
+  
+  .work-log-img-box {
+    min-height: 360px;
+    max-height: 420px;
+  }
+
+  .hand-drawing-cols {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .hand-drawing-footer {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hand-drawing-layout .work-log-img-box {
+    min-height: 360px;
+    max-height: 420px;
+  }
+}
+
 /* Work Log Section Image Optimization */
 .work-log-section .creation-card {
   padding: 16px; /* 여백을 조금 줄여서 이미지를 약간 더 키움 */

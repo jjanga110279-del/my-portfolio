@@ -693,6 +693,14 @@ function App() {
                               <img src={item.handSpecImage} alt="Original Sketch" className="work-log-img" />
                             )}
                           </div>
+                          <div className="work-log-info-box mobile-only-info">
+                            <h4 className="info-box-title">Construction Details</h4>
+                            <ul className="info-box-list">
+                              {item.details.map((detail, idx) => (
+                                <li key={idx}>• {detail}</li>
+                              ))}
+                            </ul>
+                          </div>
                         </div>
 
                         {/* 2단: 일러스트 도식화 */}
@@ -716,6 +724,10 @@ function App() {
                               alt="Final Production"
                               className={`work-log-img ${item.coverProdImage ? "work-log-img-cover" : ""}`}
                             />
+                          </div>
+                          <div className="work-log-info-box mobile-only-info">
+                            <h4 className="info-box-title">Result Analysis</h4>
+                            <p className="info-box-quote">"{item.analysis}"</p>
                           </div>
                         </div>
                       </div>

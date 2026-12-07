@@ -926,6 +926,10 @@ body {
   object-fit: contain;
 }
 
+.mobile-only-info {
+  display: none;
+}
+
 @media (max-width: 992px) {
   .creations-section.work-log-section {
     padding: 64px 16px;
@@ -935,135 +939,90 @@ body {
     gap: 24px;
   }
 
-  .work-log-card {
-    position: sticky;
-    top: 90px;
-    height: min(620px, calc(100dvh - 108px));
-    min-height: 480px;
-    overflow: hidden;
-    padding: 16px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto minmax(140px, 1fr) auto auto;
-    column-gap: 12px;
-    row-gap: 8px;
-  }
-
-  .work-log-card:not(.hand-drawing-layout) .work-log-col {
+  .work-log-card,
+  .work-log-card.hand-drawing-layout,
+  .hand-drawing-cols {
     display: contents;
   }
 
-  .work-log-card:not(.hand-drawing-layout) .spec-col .work-log-col-header {
-    grid-column: 1;
-    grid-row: 1;
+  .hand-drawing-footer {
+    display: none;
   }
 
-  .work-log-card:not(.hand-drawing-layout) .prod-col .work-log-col-header {
-    grid-column: 2;
-    grid-row: 1;
+  .mobile-only-info {
+    display: flex;
   }
 
-  .work-log-card:not(.hand-drawing-layout) .spec-col .work-log-img-box {
-    grid-column: 1;
-    grid-row: 2;
-  }
-
-  .work-log-card:not(.hand-drawing-layout) .prod-col .work-log-img-box {
-    grid-column: 2;
-    grid-row: 2;
-  }
-
-  .work-log-card:not(.hand-drawing-layout) .spec-col .work-log-info-box {
-    grid-column: 1 / -1;
-    grid-row: 3;
-    margin-top: 2px;
-  }
-
-  .work-log-card:not(.hand-drawing-layout) .prod-col .work-log-info-box {
-    grid-column: 1 / -1;
-    grid-row: 4;
-    margin-top: 0;
+  .work-log-col {
+    position: sticky;
+    top: 90px;
+    height: min(580px, calc(100dvh - 108px));
+    min-height: 460px;
+    background-color: #F8F9FA;
+    border-radius: 20px;
+    padding: 18px;
+    border: 1px solid #E4E4E7;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow: hidden;
   }
 
   .work-log-col-header {
-    height: 22px;
-    gap: 6px;
+    height: 24px;
+    gap: 8px;
     min-width: 0;
   }
 
   .season-badge {
-    font-size: 10px;
-    padding: 2px 6px;
+    font-size: 11px;
+    padding: 2px 8px;
     flex-shrink: 0;
   }
 
   .col-label {
-    font-size: 10px;
-    letter-spacing: 0.4px;
+    font-size: 12px;
+    letter-spacing: 0.8px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  .work-log-img-box {
-    height: 100%;
-    min-height: 0;
-    max-height: none;
-    padding: 8px;
-  }
-
-  .multi-spec-container {
-    gap: 6px;
-  }
-
-  .work-log-info-box {
-    gap: 4px;
-  }
-
-  .info-box-title {
-    font-size: 13px;
-  }
-
-  .info-box-list,
-  .info-box-quote {
-    font-size: 12px;
-    line-height: 1.45;
-  }
-
-  .info-box-list li {
-    margin-bottom: 2px;
-  }
-
-  .work-log-card.hand-drawing-layout {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .hand-drawing-cols {
-    flex: 1;
-    min-height: 0;
-    grid-template-columns: 1.1fr 0.95fr 0.95fr;
-    grid-template-rows: minmax(0, 1fr);
-    gap: 8px;
-  }
-
-  .hand-drawing-layout .work-log-col {
-    gap: 6px;
-  }
-
+  .work-log-img-box,
   .hand-drawing-layout .work-log-img-box {
     flex: 1;
     height: auto;
     min-height: 0;
     max-height: none;
-    padding: 6px;
+    padding: 12px;
   }
 
-  .hand-drawing-footer {
-    grid-template-columns: 1fr;
+  .multi-spec-container {
     gap: 8px;
-    padding-top: 10px;
+  }
+
+  .prod-col .multi-spec-container {
+    height: min(240px, 100%);
+    margin: auto 0;
+  }
+
+  .work-log-info-box {
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  .info-box-title {
+    font-size: 14px;
+  }
+
+  .info-box-list,
+  .info-box-quote {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .info-box-list li {
+    margin-bottom: 2px;
   }
 }
 

@@ -226,6 +226,7 @@ const workLogItems = [
     handSpecImages: [specFloralHoodyHand, specFloralShortsHand],
     vectorImage: specFloralSetupVector,
     prodImage: prodFloralSetup,
+    coverProdImage: true,
     itemTitle: "S/S 플로럴 미니쮸리 후드 셋업 세트 (꽃후드JP & 꽃반바지)",
     details: [
       "[꽃후드집업] 후드 2겹(겉 꽃가라, 안 무지) 구성, 21\" 오픈 지퍼 사양 및 캥거루 포켓 입구 시보리(리브) 배색",
@@ -508,7 +509,6 @@ const AnimatedHeroTitle = () => {
 function App() {
   const [scrolled, setScrolled] = React.useState(false);
   const [seasonFilter, setSeasonFilter] = React.useState("ALL");
-  const [currentWorkIndex, setCurrentWorkIndex] = React.useState(0);
   const form = useRef();
 
   // EmailJS 초기화
@@ -560,8 +560,6 @@ function App() {
   const filteredItems = workLogItems.filter(
     (item) => seasonFilter === "ALL" || item.season === seasonFilter
   );
-
-  const currentItem = filteredItems[currentWorkIndex];
 
   return (
     <div className={`portfolio-app ${scrolled ? "is-scrolled" : ""}`}>
@@ -661,159 +659,139 @@ function App() {
                 <button
                   key={season}
                   className={`filter-btn ${seasonFilter === season ? "active" : ""}`}
-                  onClick={() => {
-                    setSeasonFilter(season);
-                    setCurrentWorkIndex(0);
-                  }}
+                  onClick={() => setSeasonFilter(season)}
                 >
                   {season}
                 </button>
               ))}
             </div>
 
-            {/* Carousel Container */}
+            {/* 세로 스크롤 스택 리스트 (Design Sketch와 동일한 겹침 효과) */}
             {filteredItems.length > 0 && (
-              <div className="work-log-carousel">
-                {currentItem.handDrawing ? (
-                  /* 손작지 레이아웃 (3단 뷰어) */
-                  <div className="work-log-card hand-drawing-layout">
-                    <div className="hand-drawing-cols">
-                      {/* 1단: 손작지(들) */}
+              <div className="work-log-list">
+                {filteredItems.map((item) =>
+                  item.handDrawing ? (
+                    /* 손작지 레이아웃 (3단 뷰어) */
+                    <div key={item.id} className="work-log-card hand-drawing-layout">
+                      <div className="hand-drawing-cols">
+                        {/* 1단: 손작지(들) */}
+                        <div className="work-log-col spec-col">
+                          <div className="work-log-col-header">
+                            <span className={`season-badge ${item.season === "F/W" ? "fw-badge" : "ss-badge"}`}>
+                              {item.season}
+                            </span>
+                            <span className="col-label">ORIGINAL SKETCH (손작지)</span>
+                          </div>
+                          <div className="work-log-img-box">
+                            {item.handSpecImages ? (
+                              <div className="multi-spec-container">
+                                {item.handSpecImages.map((img, idx) => (
+                                  <img key={idx} src={img} alt={`Spec Sheet ${idx + 1}`} className="work-log-img multi-spec-img" />
+                                ))}
+                              </div>
+                            ) : (
+                              <img src={item.handSpecImage} alt="Original Sketch" className="work-log-img" />
+                            )}
+                          </div>
+                        </div>
+
+                        {/* 2단: 일러스트 도식화 */}
+                        <div className="work-log-col vector-col">
+                          <div className="work-log-col-header">
+                            <span className="col-label">VECTOR SKETCH (일러스트)</span>
+                          </div>
+                          <div className="work-log-img-box">
+                            <img src={item.vectorImage} alt="Vector Sketch" className="work-log-img" />
+                          </div>
+                        </div>
+
+                        {/* 3단: 완제품 샘플 */}
+                        <div className="work-log-col prod-col">
+                          <div className="work-log-col-header">
+                            <span className="col-label">FINAL PRODUCTION (샘플)</span>
+                          </div>
+                          <div className="work-log-img-box">
+                            <img
+                              src={item.prodImage}
+                              alt="Final Production"
+                              className={`work-log-img ${item.coverProdImage ? "work-log-img-cover" : ""}`}
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* 하단 설명 및 분석 */}
+                      <div className="hand-drawing-footer">
+                        <div className="work-log-info-box">
+                          <h4 className="info-box-title">Construction Details</h4>
+                          <ul className="info-box-list">
+                            {item.details.map((detail, idx) => (
+                              <li key={idx}>• {detail}</li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div className="work-log-info-box">
+                          <h4 className="info-box-title">Result Analysis</h4>
+                          <p className="info-box-quote">"{item.analysis}"</p>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    /* 일반 2단 레이아웃 */
+                    <div key={item.id} className="work-log-card">
+                      {/* Left Column: Spec Sheet */}
                       <div className="work-log-col spec-col">
                         <div className="work-log-col-header">
-                          <span className={`season-badge ${currentItem.season === "F/W" ? "fw-badge" : "ss-badge"}`}>
-                            {currentItem.season}
+                          <span className={`season-badge ${item.season === "F/W" ? "fw-badge" : "ss-badge"}`}>
+                            {item.season}
                           </span>
-                          <span className="col-label">ORIGINAL SKETCH (손작지)</span>
+                          <span className="col-label">SPEC SHEET: {item.code}</span>
                         </div>
                         <div className="work-log-img-box">
-                          {currentItem.handSpecImages ? (
+                          {item.specImages ? (
                             <div className="multi-spec-container">
-                              {currentItem.handSpecImages.map((img, idx) => (
+                              {item.specImages.map((img, idx) => (
                                 <img key={idx} src={img} alt={`Spec Sheet ${idx + 1}`} className="work-log-img multi-spec-img" />
                               ))}
                             </div>
                           ) : (
-                            <img src={currentItem.handSpecImage} alt="Original Sketch" className="work-log-img" />
+                            <img src={item.specImage} alt="Spec Sheet" className="work-log-img" />
                           )}
                         </div>
-                      </div>
-
-                      {/* 2단: 일러스트 도식화 */}
-                      <div className="work-log-col vector-col">
-                        <div className="work-log-col-header">
-                          <span className="col-label">VECTOR SKETCH (일러스트)</span>
-                        </div>
-                        <div className="work-log-img-box">
-                          <img src={currentItem.vectorImage} alt="Vector Sketch" className="work-log-img" />
+                        <div className="work-log-info-box">
+                          <h4 className="info-box-title">Construction Details</h4>
+                          <ul className="info-box-list">
+                            {item.details.map((detail, idx) => (
+                              <li key={idx}>• {detail}</li>
+                            ))}
+                          </ul>
                         </div>
                       </div>
 
-                      {/* 3단: 완제품 샘플 */}
+                      {/* Right Column: Final Production */}
                       <div className="work-log-col prod-col">
                         <div className="work-log-col-header">
-                          <span className="col-label">FINAL PRODUCTION (샘플)</span>
+                          <span className="col-label">FINAL PRODUCTION</span>
                         </div>
                         <div className="work-log-img-box">
-                          <img src={currentItem.prodImage} alt="Final Production" className="work-log-img" />
+                          {item.prodImages ? (
+                            <div className="multi-spec-container">
+                              {item.prodImages.map((img, idx) => (
+                                <img key={idx} src={img} alt={`Final Production ${idx + 1}`} className="work-log-img multi-spec-img" />
+                              ))}
+                            </div>
+                          ) : (
+                            <img src={item.prodImage} alt="Final Production" className="work-log-img" />
+                          )}
+                        </div>
+                        <div className="work-log-info-box">
+                          <h4 className="info-box-title">Result Analysis</h4>
+                          <p className="info-box-quote">"{item.analysis}"</p>
                         </div>
                       </div>
                     </div>
-
-                    {/* 하단 설명 및 분석 */}
-                    <div className="hand-drawing-footer">
-                      <div className="work-log-info-box">
-                        <h4 className="info-box-title">Construction Details</h4>
-                        <ul className="info-box-list">
-                          {currentItem.details.map((item, idx) => (
-                            <li key={idx}>• {item}</li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div className="work-log-info-box">
-                        <h4 className="info-box-title">Result Analysis</h4>
-                        <p className="info-box-quote">"{currentItem.analysis}"</p>
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  /* 일반 2단 레이아웃 */
-                  <div className="work-log-card">
-                    {/* Left Column: Spec Sheet */}
-                    <div className="work-log-col spec-col">
-                      <div className="work-log-col-header">
-                        <span className={`season-badge ${currentItem.season === "F/W" ? "fw-badge" : "ss-badge"}`}>
-                          {currentItem.season}
-                        </span>
-                        <span className="col-label">SPEC SHEET: {currentItem.code}</span>
-                      </div>
-                      <div className="work-log-img-box">
-                        {currentItem.specImages ? (
-                          <div className="multi-spec-container">
-                            {currentItem.specImages.map((img, idx) => (
-                              <img key={idx} src={img} alt={`Spec Sheet ${idx + 1}`} className="work-log-img multi-spec-img" />
-                            ))}
-                          </div>
-                        ) : (
-                          <img src={currentItem.specImage} alt="Spec Sheet" className="work-log-img" />
-                        )}
-                      </div>
-                      <div className="work-log-info-box">
-                        <h4 className="info-box-title">Construction Details</h4>
-                        <ul className="info-box-list">
-                          {currentItem.details.map((item, idx) => (
-                            <li key={idx}>• {item}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-
-                    {/* Right Column: Final Production */}
-                    <div className="work-log-col prod-col">
-                      <div className="work-log-col-header">
-                        <span className="col-label">FINAL PRODUCTION</span>
-                      </div>
-                      <div className="work-log-img-box">
-                        {currentItem.prodImages ? (
-                          <div className="multi-spec-container">
-                            {currentItem.prodImages.map((img, idx) => (
-                              <img key={idx} src={img} alt={`Final Production ${idx + 1}`} className="work-log-img multi-spec-img" />
-                            ))}
-                          </div>
-                        ) : (
-                          <img src={currentItem.prodImage} alt="Final Production" className="work-log-img" />
-                        )}
-                      </div>
-                      <div className="work-log-info-box">
-                        <h4 className="info-box-title">Result Analysis</h4>
-                        <p className="info-box-quote">"{currentItem.analysis}"</p>
-                      </div>
-                    </div>
-                  </div>
+                  )
                 )}
-
-                {/* Carousel Controls */}
-                <div className="work-log-controls">
-                  <span className="carousel-indicator">
-                    {currentWorkIndex + 1} / {filteredItems.length}
-                  </span>
-                  <div className="carousel-buttons">
-                    <button
-                      className="carousel-btn prev-btn"
-                      onClick={() => setCurrentWorkIndex((prev) => (prev === 0 ? filteredItems.length - 1 : prev - 1))}
-                      aria-label="Previous work log"
-                    >
-                      &#10094;
-                    </button>
-                    <button
-                      className="carousel-btn next-btn"
-                      onClick={() => setCurrentWorkIndex((prev) => (prev === filteredItems.length - 1 ? 0 : prev + 1))}
-                      aria-label="Next work log"
-                    >
-                      &#10095;
-                    </button>
-                  </div>
-                </div>
               </div>
             )}
           </div>
@@ -844,17 +822,17 @@ function App() {
             <h2>A scene from my<br />project the <span>result</span></h2>
           </div>
           <div className="projects-grid">
-            <a href="https://jjanga110279-del.github.io/project-A/" target="_blank" rel="noopener noreferrer" className="project-card">
-              <div className="project-image"><img src={projectA} alt="Project-A" /></div>
+            <a href="https://pepi-a.vercel.app/" target="_blank" rel="noopener noreferrer" className="project-card">
+              <div className="project-image"><img src={projectB} alt="Project-A" /></div>
               <div className="project-info">
-                <span className="project-category">웹 퍼블리싱 구조를 이해하고 구현한 HTML·CSS 기반의 여성복 쇼핑몰 홈화면 UI 디자인</span>
+                <span className="project-category">React와 Tailwind를 활용하여 이커머스 전개 프로세스를 직접 구축한 여성복 쇼핑몰 웹 기획</span>
                 <h3 className="project-title">Project-A</h3>
               </div>
             </a>
-            <a href="https://pepi-a.vercel.app/" target="_blank" rel="noopener noreferrer" className="project-card">
-              <div className="project-image"><img src={projectB} alt="Project-B" /></div>
+            <a href="https://jjanga110279-del.github.io/project-A/" target="_blank" rel="noopener noreferrer" className="project-card">
+              <div className="project-image"><img src={projectA} alt="Project-B" /></div>
               <div className="project-info">
-                <span className="project-category">React와 Tailwind를 활용하여 이커머스 전개 프로세스를 직접 구축한 여성복 쇼핑몰 웹 기획</span>
+                <span className="project-category">웹 퍼블리싱 구조를 이해하고 구현한 HTML·CSS 기반의 여성복 쇼핑몰 홈화면 UI 디자인</span>
                 <h3 className="project-title">Project-B</h3>
               </div>
             </a>
